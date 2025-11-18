@@ -91,6 +91,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 import time
 from bs4 import BeautifulSoup
+import platform
 
 chrome_options = Options()
 
@@ -101,7 +102,16 @@ chrome_options.add_argument("user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64
 #chrome_options.add_argument("--headless=new")
 chrome_options.add_argument("--start-maximized")
 chrome_options.add_argument("--disable-extensions")
-chrome_service = Service(executable_path = r"C:\chromedriver.exe")
+
+# select the right path
+os_name = platform.system().lower()
+if os_name == "windows":
+    chromedriver_path = r"C:\chromedriver.exe"
+elif os_name == "darwin":  # macOS
+    chromedriver_path = "/pfad/zum/chromedriver_mac"
+else:  # Linux or other
+    chromedriver_path = "/pfad/zum/chromedriver_linux"
+chrome_service = Service(executable_path = chromedriver_path)
 
 driver = webdriver.Chrome(service=chrome_service, options=chrome_options)
 
@@ -110,7 +120,7 @@ url = "https://www.yelp.com/biz/hofbr%C3%A4uhaus-m%C3%BCnchen"
 driver.get(url)
 
 # driver.title
-time.sleep(5)
+# time.sleep(5)
 html = driver.page_source
 
 driver.quit()
