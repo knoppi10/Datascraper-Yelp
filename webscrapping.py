@@ -132,6 +132,6 @@ soup = BeautifulSoup(html, "html.parser")
 title = soup.find("h1").text
 
 # date, name, rating, added photos, review text
-soup.find_all("ul", class_ = "list__09f24__ynIEd")
+reviews = soup.find_all("ul", class_ = "list__09f24__ynIEd")[7]
 
 # save it as a json or csv
