@@ -23,42 +23,6 @@ import time
 # soup.find()
 
 # **************************************** #
-#             our project tasks            #
-# **************************************** #
-
-# 1. Demonstrate practical web scraping skills by collecting real-
-#    world data from Yelp, focusing on one restaurant with a large
-#    number of reviews.
-
-# 2. Retrieve and organize key information, including review text, 
-#    rating, and date, and store the data in a structured format
-#    (e.g., CSV or JSON).
-
-# 3. Showcase your project implementation with well-organized code 
-#    and project structure on GitHub, including: - README.md
-#    describing the project goals and methods - requirements.txt 
-#    listing necessary libraries - clear file management and
-#    modularized code organization
-
-# 4. Present your code and scraping logic during the exhibition — 
-#    explaining your approach (e.g., using requests, BeautifulSoup,
-#    or Selenium) and demonstrating how data was collected 
-#    efficiently and ethically.
-
-# 5. Reflect on the challenges you faced during the project (e.g., 
-#    website structure changes, pagination, anti-scraping mechanisms)
-#    and how you addressed them.
-
-# 6. Discuss potential next steps after obtaining the data — for example: 
-#    - how you could analyze or visualize customer sentiment and rating 
-#      trends,
-#    - how you might extend the scraper to other platforms (e.g., 
-#      TripAdvisor, Google Maps), 
-#    - or how you could build predictive models (e.g., predicting 
-#      ratings from text reviews).
-
-
-# **************************************** #
 #              our own project             #
 # **************************************** #
 
