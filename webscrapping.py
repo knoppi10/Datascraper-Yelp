@@ -1,3 +1,5 @@
+# old stuff, can be removed before final publishing
+
 # from bs4 import BeautifulSoup
 # import requests
 # import time
@@ -5,7 +7,7 @@
 # only the test example from Yanfei
 # url = "https://docs.dnb.com/partner/en-US/iso_country_codes"
 
-# requests.get(url)
+# requests.get(url, timeout=(2,3))
 
 # response = requests.get(url)
 # response.raise_for_status()
@@ -83,6 +85,17 @@
 
 # https://googlechromelabs.github.io/chrome-for-testing/#stable
 
+# you have to install the following programms:
+#    - miniconda/miniforge
+#    - chrome webbrowser
+
+# maybe you have to register conda for your system via the miniconda
+# promt or via the miniforge promt and then run the following command:
+#    conda init
+
+# then create a new conda environment from the requirements.txt:
+#    conda install --name NAMEOFYOURENV --channel conda-forge --file requirements.txt
+
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
@@ -95,6 +108,10 @@ import platform
 import csv
 
 
+# this function extract all information we want from the reviews
+# the HTML (e.g. a, div, li, ul) and CSS (e.g. y-css-1x1e1r2) tags
+# can be found in the build in code inspector in your browser
+# in firefox and chrome press F12 to open the dev tools
 def extract_review_information(reviews):
     results = []
     
@@ -132,6 +149,10 @@ def extract_review_information(reviews):
     return results
 
 
+# selenium requires an additional programm to automate your chrome browser
+# this function select hopefully the right version for you since we dont
+# identify if you are running on a 32 or 64 bit computer
+# works only for windows and macOS
 def select_chromedriver() -> str:
     os_name = platform.system().lower()
     if os_name == "windows":
@@ -142,7 +163,8 @@ def select_chromedriver() -> str:
         return "none"
 
 
-
+# simple save the given dictionary to the file called reviews.csv
+# with the build in csv package
 def save_reviews(review_information):
     csv_name = "reviews.csv"
 
@@ -156,49 +178,78 @@ def save_reviews(review_information):
         writer.writerows(review_information)
 
 
+# our main scraping logic
 def scrape_yelp(basic_url: str, max_pages: int):
     review_information = []
 
+    # set some options for our chrome webbrowser
     chrome_options = Options()
     # hides info that browser is controlled automatically
     chrome_options.add_argument("--disable-blink-features=AutomationControlled")
     chrome_options.add_argument("user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
-    #chrome_options.add_argument("--headless=new")
+    # start chrome in the background so that we cannot see anything
+    # this option saves ressources but doesnt work for our project
+    # chrome_options.add_argument("--headless=new")
+    # start chrome with a gui (graphical user interface) like you will do it
+    # every day
     chrome_options.add_argument("--start-maximized")
     chrome_options.add_argument("--disable-extensions")
     chromedriver_path = select_chromedriver()
     chrome_service = Service(executable_path = chromedriver_path)
 
+    # start chrome
     driver = webdriver.Chrome(service=chrome_service, options=chrome_options)
 
-    # pagination
+    # pagination logic via for loop
     for page in range(max_pages):
         start = page * 10
 
+        # change the url, open it and save all html code to a variable
         url = f"{basic_url}?start={start}"
         driver.get(url)
         time.sleep(5)
         html = driver.page_source
 
+        # bring the html code into the beautiful soup format
         soup = BeautifulSoup(html, "html.parser")
+
+        # extract the reviews information which are in the 8. ul
+        # [7] because python starts counting by 0
         reviews = soup.find_all("ul", class_ = "list__09f24__ynIEd")[7]
+
+        # call the extract function from above
         results = extract_review_information(reviews)
 
+        # since the results are in a dictionary we have to add every
+        # single line to our "master" dictionary 
         for result in results:
             review_information.append(result)
     
+    # close the browser after successfully extracting all needed data
     driver.quit()
 
+    # call the save function from above
     save_reviews(review_information)
 
     
 
-
+# this is the main entry point for the programm
 if __name__ == "__main__":
+    # our website with the reviews we want to scrape
     url = "https://www.yelp.com/biz/hofbr%C3%A4uhaus-m%C3%BCnchen"
 
+    # call the scrape function from above
+    # you have to specify the url and "how many" reviews you want to scrape
+    # here 5 so we scrape the first 50 reviews
     scrape_yelp(url, 5)
 
+    # TODO: use pandas instead of dictionarys to improve code performance
+    #       for large numbers of reviews
+
+    # TODO: check the pagination logic for restaurants which have not that much
+    #       reviews than we assume (error handeling)
+
+    # also some old stuff
     # title of the restaurant from yelp
     # soup.find_all("h1") # --> for testing
     # title = soup.find("h1").text
