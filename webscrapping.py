@@ -177,13 +177,15 @@ def scrape_yelp(basic_url: str, max_pages: int):
 
         url = f"{basic_url}?start={start}"
         driver.get(url)
-        time.sleep(2)
+        time.sleep(5)
         html = driver.page_source
 
         soup = BeautifulSoup(html, "html.parser")
         reviews = soup.find_all("ul", class_ = "list__09f24__ynIEd")[7]
-        result = extract_review_information(reviews)
-        review_information.append(result)
+        results = extract_review_information(reviews)
+
+        for result in results:
+            review_information.append(result)
     
     driver.quit()
 
