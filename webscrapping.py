@@ -106,11 +106,11 @@ chrome_options.add_argument("--disable-extensions")
 # select the right path
 os_name = platform.system().lower()
 if os_name == "windows":
-    chromedriver_path = r"C:\chromedriver.exe"
+    chromedriver_path = r"chromedrivers/chromedriver.exe"
 elif os_name == "darwin":  # macOS
-    chromedriver_path = "/pfad/zum/chromedriver_mac"
+    chromedriver_path = "chromedrivers/chromedriver"
 else:  # Linux or other
-    chromedriver_path = "/pfad/zum/chromedriver_linux"
+    chromedriver_path = "none"
 chrome_service = Service(executable_path = chromedriver_path)
 
 driver = webdriver.Chrome(service=chrome_service, options=chrome_options)
@@ -133,5 +133,8 @@ title = soup.find("h1").text
 
 # date, name, rating, added photos, review text
 reviews = soup.find_all("ul", class_ = "list__09f24__ynIEd")[7]
+
+for review in reviews.find_all("li"):
+    print(review.find("div", {"data-testid": "UserPassportInfoTextContainer"}).text)
 
 # save it as a json or csv
