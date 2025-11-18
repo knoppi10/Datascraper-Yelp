@@ -90,6 +90,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 import time
+from bs4 import BeautifulSoup
 
 chrome_options = Options()
 
@@ -100,7 +101,7 @@ chrome_options.add_argument("user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64
 #chrome_options.add_argument("--headless=new")
 chrome_options.add_argument("--start-maximized")
 chrome_options.add_argument("--disable-extensions")
-chrome_service = Service(executable_path = r"C:\Daten\chromedriver.exe")
+chrome_service = Service(executable_path = r"C:\chromedriver.exe")
 
 driver = webdriver.Chrome(service=chrome_service, options=chrome_options)
 
