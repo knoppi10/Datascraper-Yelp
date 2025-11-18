@@ -113,11 +113,15 @@ driver.get(url)
 time.sleep(5)
 html = driver.page_source
 
-# try:
-#     element = WebDriverWait(driver, 10).until(
-#         EC.presence_of_element_located((By.CSS_SELECTOR, "ul.list__09f24__ynIEd"))
-#     )
-# except Exception as e:
-#     print(f"Error: {e}")
-
 driver.quit()
+
+soup = BeautifulSoup(html, "html.parser")
+
+# title of the restaurant from yelp
+# soup.find_all("h1") # --> for testing
+title = soup.find("h1").text
+
+# date, name, rating, added photos, review text
+soup.find_all("ul", class_ = "list__09f24__ynIEd")
+
+# save it as a json or csv
