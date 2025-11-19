@@ -106,6 +106,7 @@ import time
 from bs4 import BeautifulSoup
 import platform
 import csv
+from datetime import datetime
 
 
 # this function extract all information we want from the reviews
@@ -166,7 +167,9 @@ def select_chromedriver() -> str:
 # simple save the given dictionary to the file called reviews.csv
 # with the build in csv package
 def save_reviews(review_information):
-    csv_name = "reviews.csv"
+    timestamp = datetime.now()
+    timestamp = timestamp.strftime("%Y%m%d-%H%M%S")
+    csv_name = f"data/reviews_{timestamp}.csv"
 
     with open(csv_name, mode="w", newline="", encoding="utf-8") as file:
         # head columns
@@ -179,7 +182,7 @@ def save_reviews(review_information):
 
 
 # our main scraping logic
-def scrape_yelp(basic_url: str, max_pages: int):
+def scrape_yelp(basic_url: str, max_pages: int = 0):
     review_information = []
 
     # set some options for our chrome webbrowser
@@ -200,18 +203,48 @@ def scrape_yelp(basic_url: str, max_pages: int):
     # start chrome
     driver = webdriver.Chrome(service=chrome_service, options=chrome_options)
 
-    # pagination logic via for loop
-    for page in range(max_pages):
-        start = page * 10
+
+    # pagination logic via loop
+
+    page_count = 0
+    next_side = True
+    while next_side:
+        # for ethical scraping
+        start_time = time.time()
+
+        # exit while loop if the given page count is reached
+        if (page_count != 0) & (page_count == max_pages):
+            break
+        
+        start = page_count * 10
 
         # change the url, open it and save all html code to a variable
         url = f"{basic_url}?start={start}"
         driver.get(url)
-        time.sleep(5)
+        # wait for the content to be loaded
+        # time.sleep(5)
+        # wait for the navigation bar at the bottom of the reviews
+        try:
+            element = WebDriverWait(driver, 10).until(
+                EC.presence_of_element_located((
+                    By.CSS_SELECTOR, 'div.navigation-button-container__09f24__SvcBh'
+                ))
+            )
+        except Exception as e:
+            print(f"Following error occurred: {e}")
+
+
         html = driver.page_source
 
         # bring the html code into the beautiful soup format
         soup = BeautifulSoup(html, "html.parser")
+
+        # check if there is a clickable next page button
+        next_button = soup.find_all("a", class_="next-link")
+
+        # stop the loop after this iteration if there is no next page button
+        if next_button == None:
+            next_side = False
 
         # extract the reviews information which are in the 8. ul
         # [7] because python starts counting by 0
@@ -224,6 +257,18 @@ def scrape_yelp(basic_url: str, max_pages: int):
         # single line to our "master" dictionary 
         for result in results:
             review_information.append(result)
+
+        end_time = time.time()
+        # check if we finished too quickly and slow down our srcipt
+        # avoids blocking (e.g. false-positive DDOS detection) or
+        # crashing the server because it cannot handle that much requests
+        execution_time = end_time - start_time
+        if execution_time < 3:
+            time.sleep(3)
+        
+        del start_time, end_time, execution_time, element
+
+        page_count += 1
     
     # close the browser after successfully extracting all needed data
     driver.quit()
@@ -246,14 +291,7 @@ if __name__ == "__main__":
     # TODO: use pandas instead of dictionarys to improve code performance
     #       for large numbers of reviews
 
-    # TODO: check the pagination logic for restaurants which have not that much
-    #       reviews than we assume (error handeling)
-
     # TODO: README
-
-    # TODO: folder with code and one folder with data (export!)
-
-    # TODO: check spelling: scraping or scrapping?
 
     # also some old stuff
     # title of the restaurant from yelp
