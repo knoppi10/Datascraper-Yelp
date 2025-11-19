@@ -2,7 +2,6 @@ import csv
 from datetime import datetime
 
 
-
 # simple save the given dictionary to the file called reviews.csv
 # with the build in csv package
 def save_reviews(review_information):

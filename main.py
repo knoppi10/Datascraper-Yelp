@@ -25,11 +25,12 @@ import scrape_yelp as scrape
 if __name__ == "__main__":
     # our website with the reviews we want to scrape
     url = "https://www.yelp.com/biz/hofbr%C3%A4uhaus-m%C3%BCnchen"
+    #url = "https://www.yelp.com/biz/g%C3%A4rtnerplatz-alm-m%C3%BCnchen"
 
     # call the scrape function from above
     # you have to specify the url and "how many" reviews you want to scrape
     # here 5 so we scrape the first 50 reviews
-    scrape.scrape_yelp(url, 10)
+    scrape.scrape_yelp(url, 5)
 
     # TODO: use pandas instead of dictionarys to improve code performance
     #       for large numbers of reviews

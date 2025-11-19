@@ -65,8 +65,10 @@ def scrape_yelp(basic_url: str, max_pages: int = 0):
                 ))
             )
         except Exception as e:
-            print(f"Following error occurred: {e}")
-
+            # print(f"Following error occurred: {e}")
+            print(f"Cannot find the navigation bar at the bottom of the reviews")
+            print(f"Stop scraping after review page {page_count+1}")
+            next_side = False
 
         html = driver.page_source
 
@@ -100,8 +102,13 @@ def scrape_yelp(basic_url: str, max_pages: int = 0):
         if execution_time < 3:
             time.sleep(3)
         
-        del start_time, end_time, execution_time, element
-
+        variables = ["start_time", "end_time", "execution_time", "element"]
+        for var in variables:
+            if var in locals():
+                del locals()[var]
+            elif var in globals():
+                del globals()[var]
+                
         page_count += 1
     
     # close the browser after successfully extracting all needed data
