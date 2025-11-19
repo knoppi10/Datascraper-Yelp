@@ -1,6 +1,5 @@
 import time
-from datetime import datetime
-
+from bs4 import BeautifulSoup
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
@@ -8,30 +7,51 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-from bs4 import BeautifulSoup
-
 import extract_review_information as extract
 import select_chromedriver as driv
-import save_reviews as save
 
-
-# our main scraping logic
+# main scraping logic
 def scrape_yelp(basic_url: str, max_pages: int = 0):
+    """
+    Scrape Yelp reviews from a single business page.
+
+    Parameters
+    ----------
+    basic_url : str
+        Yelp business URL without pagination (no ?start=... at the end).
+    max_pages : int, optional
+        Maximum number of review pages to scrape.
+        If 0 (default), scrape until there is no "next" page.
+
+    Returns
+    -------
+    list[dict]
+        List of review dictionaries.
+    """
     review_information = []
 
-    # set some options for our chrome webbrowser
+    # set  options for  chrome webbrowser
     chrome_options = Options()
+   
     # hides info that browser is controlled automatically
     chrome_options.add_argument("--disable-blink-features=AutomationControlled")
     chrome_options.add_argument("user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
+    
     # start chrome in the background so that we cannot see anything
     # this option saves ressources but doesnt work for our project
     # chrome_options.add_argument("--headless=new")
-    # start chrome with a gui (graphical user interface) like you will do it
-    # every day
+
+    # Start chrome with a gui (graphical user interface)
     chrome_options.add_argument("--start-maximized")
     chrome_options.add_argument("--disable-extensions")
+    
     chromedriver_path = driv.select_chromedriver()
+    if chromedriver_path == "none":
+        raise RuntimeError(
+            "Could not determine the correct ChromeDriver for this system. "
+            "Please check your 'chromedrivers' folder and operating system."
+        )
+
     chrome_service = Service(executable_path = chromedriver_path)
 
     # start chrome
@@ -39,9 +59,9 @@ def scrape_yelp(basic_url: str, max_pages: int = 0):
 
 
     # pagination logic via loop
-
     page_count = 0
     next_side = True
+    
     while next_side:
         # for ethical scraping
         start_time = time.time()
@@ -55,6 +75,7 @@ def scrape_yelp(basic_url: str, max_pages: int = 0):
         # change the url, open it and save all html code to a variable
         url = f"{basic_url}?start={start}"
         driver.get(url)
+        
         # wait for the content to be loaded
         # time.sleep(5)
         # wait for the navigation bar at the bottom of the reviews
@@ -95,6 +116,7 @@ def scrape_yelp(basic_url: str, max_pages: int = 0):
             review_information.append(result)
 
         end_time = time.time()
+        
         # check if we finished too quickly and slow down our srcipt
         # avoids blocking (e.g. false-positive DDOS detection) or
         # crashing the server because it cannot handle that much requests
@@ -108,11 +130,11 @@ def scrape_yelp(basic_url: str, max_pages: int = 0):
                 del locals()[var]
             elif var in globals():
                 del globals()[var]
-                
+
         page_count += 1
     
     # close the browser after successfully extracting all needed data
     driver.quit()
 
-    # call the save function from above
-    save.save_reviews(review_information)
+    return review_information
+

@@ -1,11 +1,33 @@
-# selenium requires an additional programm to automate your chrome browser
-# this function select hopefully the right version for you since the
-# build-in function within selenium didnt work
+# selenium requires an additional program to automate your Chrome browser.
+# This function selects the right ChromeDriver binary depending on the
+# operating system and CPU architecture.
+#
+# The chromedrivers can be found in the `chromedrivers/` folder and were
+# downloaded from the official Chrome for Testing page.
 
 import platform
 import struct
 
 def select_chromedriver() -> str:
+    """
+    Return the path to the correct ChromeDriver for this system.
+
+    The function assumes the following folder structure relative to this file:
+
+        chromedrivers/
+            win32/chromedriver.exe
+            win64/chromedriver.exe
+            mac-x64/chromedriver
+            mac-arm64/chromedriver
+            linux64/chromedriver
+
+    Returns
+    -------
+    str
+        Absolute path to the ChromeDriver binary. If the OS/architecture
+        cannot be detected, returns the string "none".
+    """
+    
     os_name = platform.system().lower()
     machine_type = platform.machine().lower()
 

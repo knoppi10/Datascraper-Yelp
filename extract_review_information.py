@@ -1,9 +1,23 @@
-# this function extract all information we want from the reviews
-# the HTML (e.g. a, div, li, ul) and CSS (e.g. y-css-1x1e1r2) tags
-# can be found in the build in code inspector in your browser
-# in firefox and chrome press F12 to open the dev tools
+# This function extracts all information we want from the reviews.
+# The HTML (e.g. a, div, li, ul) and CSS (e.g. y-css-1x1e1r2) tags
+# can be found in the code inspector in your browser.
+# In Firefox and Chrome press F12 to open the dev tools.
 
 def extract_review_information(reviews):
+    """
+    Extract review information from a <ul> of Yelp reviews.
+
+    Parameters
+    ----------
+    reviews : bs4.element.Tag
+        The <ul> element that contains all review <li> elements.
+
+    Returns
+    -------
+    list[dict]
+        List of dictionaries with keys:
+        'username', 'location', 'date', 'rating', 'review_text'.
+    """
     results = []
     
     for review in reviews.find_all("li"):

@@ -1,10 +1,25 @@
 import csv
 from datetime import datetime
 
-
-# simple save the given dictionary to the file called reviews.csv
-# with the build in csv package
 def save_reviews(review_information):
+    """
+    Save a list of review dictionaries to a timestamped CSV file.
+
+    Parameters
+    ----------
+    review_information : iterable[dict]
+        Iterable of dictionaries with the keys:
+        'username', 'location', 'date', 'rating', 'review_text'.
+    output_dir : str, optional
+        Directory where the CSV file will be stored. Defaults to "data".
+
+    Returns
+    -------
+    str
+        Path to the created CSV file as a string.
+    """
+
+
     timestamp = datetime.now()
     timestamp = timestamp.strftime("%Y%m%d-%H%M%S")
     csv_name = f"data/reviews_{timestamp}.csv"
