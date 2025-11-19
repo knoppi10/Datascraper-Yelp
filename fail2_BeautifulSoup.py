@@ -1,0 +1,50 @@
+# using this tutorial:
+# https://brightdata.de/blog/wie/web-scraping-with-python
+
+import requests
+from bs4 import BeautifulSoup
+
+
+# Firefox header
+header = {
+#     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:144.0) Gecko/20100101 Firefox/144.0"
+}
+
+# Chrome header
+header = {
+#     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/107.0.0.0 Safari/537.36"
+}
+
+# why using headers?
+# because most websites block requests which have no
+# valid user agent
+# here we will use the chrome header. it says that we are
+# running a chrome browser with version 107.0.0.0 on a
+# windows 10 64bit machine
+
+# URL from our target website
+url = "https://www.yelp.com/biz/hofbr%C3%A4uhaus-m%C3%BCnchen"
+
+response = requests.get(url, headers = header, timeout=(2, 10))
+response.raise_for_status()
+
+# first we give the blank html text to beautiful soup
+# second we specify the html parser to avoid warnings
+# you can use any other parser you know
+# the html.parser is build in with python
+soup = BeautifulSoup(response.text, "html.parser")
+
+# if you want to look into the HTML code
+print(soup.prettify())
+
+# title of the restaurant from yelp
+soup.find_all("h1") # --> for testing
+title = soup.find("h1").text
+
+# date, name, rating, added photos, review text
+soup.find_all("ul", class_ = "list__09f24__ynIEd")
+
+# save it as a json or csv
+
+# after some troubles we switched to selenium
+# https://www.scrapingbee.com/blog/selenium-python/
