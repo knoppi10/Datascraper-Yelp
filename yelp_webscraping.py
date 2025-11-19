@@ -94,7 +94,7 @@
 #    conda init
 
 # then create a new conda environment from the requirements.txt:
-#    conda install --name NAMEOFYOURENV --channel conda-forge --file requirements.txt
+#    conda create --name NAMEOFYOURENV --channel conda-forge --file requirements.txt
 
 import time
 from datetime import datetime
