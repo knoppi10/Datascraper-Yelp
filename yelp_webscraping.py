@@ -96,17 +96,23 @@
 # then create a new conda environment from the requirements.txt:
 #    conda install --name NAMEOFYOURENV --channel conda-forge --file requirements.txt
 
+import time
+from datetime import datetime
+
+import platform
+import struct
+
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-import time
+
 from bs4 import BeautifulSoup
-import platform
+
 import csv
-from datetime import datetime
+
 
 
 # this function extract all information we want from the reviews
@@ -151,18 +157,36 @@ def extract_review_information(reviews):
 
 
 # selenium requires an additional programm to automate your chrome browser
-# this function select hopefully the right version for you since we dont
-# identify if you are running on a 32 or 64 bit computer
-# works only for windows and macOS
+# this function select hopefully the right version for you since the
+# build-in function within selenium didnt work
 def select_chromedriver() -> str:
     os_name = platform.system().lower()
-    if os_name == "windows":
-        return r"chromedrivers/chromedriver.exe"
-    elif os_name == "darwin":  # macOS
-        return r"chromedrivers/chromedriver"
-    else:  # Linux or other
-        return "none"
+    machine_type = platform.machine().lower()
 
+    # Windows
+    if os_name == "windows":
+        if struct.calcsize("P") * 8 == 64:  # 64-bit
+            return r"chromedrivers/win64/chromedriver.exe"
+        else:  # 32-bit
+            return r"chromedrivers/win32/chromedriver.exe"
+
+    # macOS
+    elif os_name == "darwin":
+        if machine_type == "arm64" or machine_type == "aarch64":  # Apple Silicon (M1/M2)
+            return r"chromedrivers/mac-arm64/chromedriver"
+        else:  # Intel Mac
+            return r"chromedrivers/mac-x64/chromedriver"
+
+    # Linux
+    elif os_name == "linux":
+        if machine_type == "x86_64" or machine_type == "amd64":  # 64-bit
+            return r"chromedrivers/linux64/chromedriver"
+        else:  # 32-bit
+            return r"none"
+
+    # unknown os
+    else:
+        return "none"
 
 # simple save the given dictionary to the file called reviews.csv
 # with the build in csv package
