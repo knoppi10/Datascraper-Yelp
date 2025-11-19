@@ -249,6 +249,12 @@ if __name__ == "__main__":
     # TODO: check the pagination logic for restaurants which have not that much
     #       reviews than we assume (error handeling)
 
+    # TODO: README
+
+    # TODO: folder with code and one folder with data (export!)
+
+    # TODO: check spelling: scraping or scrapping?
+
     # also some old stuff
     # title of the restaurant from yelp
     # soup.find_all("h1") # --> for testing
