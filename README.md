@@ -27,10 +27,10 @@ This gives you a clean dataset you can analyse (ratings, sentiment, trends, etc.
     ├── select_chromedriver.py         # Picks the correct ChromeDriver for your OS/CPU
     ├── chromedrivers/                 # ChromeDriver binaries
     ├── data/                          # Output folder for CSVs (created automatically)
+    ├── old_files/              	     # Contains older failed versions of code and project tasks
     ├── requirements_short.txt         # Minimal package list
     ├── requirements_conda.txt         # Full conda environment file
     ├── requirements_pip.txt           # Full pip requirements for virtualenv/pip
-    ├── old_files/              	# Contains older failed versions of code and project tasks
     └── README.md                      # This file
 
 ## Requirements
