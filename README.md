@@ -38,8 +38,8 @@ This gives you a clean dataset you can analyse (ratings, sentiment, trends, etc.
 **System:**
 
 - Google Chrome installed.
-- ChromeDriver matching your Chrome version (binaries placed in the `chromedrivers/` folder).
-- Python 3.10+ (or the version provided by your conda environment).
+- ChromeDriver matching your Chrome version (binaries are bundled within this repository and are placed in the `chromedrivers/` folder).
+- Python 3.10+ installed (or the version provided by your conda environment).
 - Either:
   - miniconda / miniforge (recommended), or
   - Python + venv + pip.
@@ -67,35 +67,33 @@ The full dependency lists are in:
 
 Minimal environment (smallest set of packages):
 
-    conda create -n yelp-scraper -c conda-forge --file requirements_short.txt
+    conda create -n yelp-scraper -c conda-forge python=3.14    
     conda activate yelp-scraper
+    conda install -c conda-forge --file requirements_short.txt
 
 Full environment (many extra tools, including Jupyter, etc.):
 
-    conda env create -n yelp-scraper -f requirements_conda.txt
+    conda env create -n yelp-scraper -c conda-forge -f requirements_conda.txt
     conda activate yelp-scraper
-
-(If you prefer, you can rename `requirements_conda.txt` to `environment.yml` and run `conda env create -f environment.yml`.)
 
 ### Option B – Using pip
 
-1. Create and activate a virtual environment:
+1. Open a terminal in the project folder.
+2. Create and activate a virtual environment:
 
     python -m venv .venv
 
-On macOS / Linux:
+On macOS / Linux activate via:
 
     source .venv/bin/activate
 
-On Windows:
+On Windows activate via:
 
     .venv\Scripts\activate
 
-2. Install packages:
+3. Install packages:
 
     pip install -r requirements_pip.txt
-
-> Make sure `requirements_pip.txt` is saved as a UTF‑8 text file before running that command.
 
 ## ChromeDriver setup
 
@@ -108,7 +106,7 @@ On Windows:
       ├── mac-arm64/chromedriver
       └── linux64/chromedriver
 
-Download the correct ChromeDriver for your Chrome version (from the official Chrome for Testing page), place each binary in the matching folder, and ensure the files are executable on your system.
+  The script automatically selects the appropriate Chromedriver depending on the operating system used.
 
 ## Configuring what to scrape
 
@@ -123,7 +121,7 @@ Open `main.py` and adjust the URL and number of pages:
 - Change the second argument (`5` in the example) to control how many review pages are scraped:
   - `1` → only the first page of reviews
   - `5` → first five pages of reviews
-  - `0` → scrape until there is no “next” button
+  - `0` (default) → scrape until there is no “next” button
 
 ## Running the scraper
 
