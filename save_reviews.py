@@ -3,7 +3,7 @@ from datetime import datetime
 
 def save_reviews(review_information):
     """
-    Save a list of review dictionaries to a timestamped CSV file.
+    Save a list of review dictionaries to a CSV file.
 
     Parameters
     ----------

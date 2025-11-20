@@ -25,12 +25,12 @@ This gives you a clean dataset you can analyse (ratings, sentiment, trends, etc.
     ├── extract_review_information.py  # Parses a review`<ul>` into structured Python dicts
     ├── save_reviews.py                # Writes scraped reviews to a timestamped CSV file
     ├── select_chromedriver.py         # Picks the correct ChromeDriver for your OS/CPU
-    ├── chromedrivers/                 # ChromeDriver binaries (not committed here)
+    ├── chromedrivers/                 # ChromeDriver binaries
     ├── data/                          # Output folder for CSVs (created automatically)
     ├── requirements_short.txt         # Minimal package list
     ├── requirements_conda.txt         # Full conda environment file
     ├── requirements_pip.txt           # Full pip requirements for virtualenv/pip
-    ├── Project_tasks.txt              # Project description / goals
+    ├── old_files/              	# Contains older failed versions of code and project tasks
     └── README.md                      # This file
 
 ## Requirements
@@ -157,6 +157,15 @@ You can then open this CSV in pandas, Excel, or any other analysis tool.
 
 These ideas align well with typical project requirements:
 
+* **Scraping extensions**
+
+- Generalise the script to handle multiple businesses.
+- Read the review website URL/s from from a text file instead of providing it in main.py
+- Extract the number of reviews per page (default is 10 for yelp and is currently hardcoded)
+- Extend the scraper to other platforms (TripAdvisor, Google Maps, etc.).
+  - This can be done by creating different scrape_X.py files where X would be the platform name.
+  - By reading the provided URL, the program can identify which platform it is and accordingly execute the associated scrape file.
+
 - **Data analysis**
 
   - Load the CSV into pandas.
@@ -166,12 +175,6 @@ These ideas align well with typical project requirements:
 
   - Perform basic sentiment analysis on review text.
   - Extract common positive and negative phrases.
-- **Scraping extensions**
-
-  - Generalise the script to handle multiple businesses.
-  - Extract the number of reviews per page (default is 10 for yelp and is currently hardcoded)
-  - Extend the scraper to other platforms (TripAdvisor, Google Maps, etc.).
-  - EXTEND TO DIFFERENT PLATFORMS
 - **Modelling and prediction**
 
   - Train a simple model that predicts star ratings from review text.

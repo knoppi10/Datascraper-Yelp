@@ -4,6 +4,7 @@
 #
 # The chromedrivers can be found in the `chromedrivers/` folder and were
 # downloaded from the official Chrome for Testing page.
+# https://googlechromelabs.github.io/chrome-for-testing/#stable
 
 import platform
 import struct

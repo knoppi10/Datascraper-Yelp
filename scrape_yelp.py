@@ -101,8 +101,7 @@ def scrape_yelp(basic_url: str, max_pages: int = 0):
             next_side = False
 
         # extract the reviews information which are in the 8. ul
-        # [7] because python starts counting by 0
-        reviews = soup.find_all("ul", class_ = "list__09f24__ynIEd")[7]
+        reviews = soup.find_all("ul", class_ = "list__09f24__ynIEd")[7] # [7] because python starts counting by 0
 
         # call the extract function from above
         results = extract.extract_review_information(reviews)
