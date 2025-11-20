@@ -22,7 +22,7 @@ This gives you a clean dataset you can analyse (ratings, sentiment, trends, etc.
     .
     ├── main.py                        # Entry point: choose URL + number of pages to scrape
     ├── scrape_yelp.py                 # Main scraping logic with Selenium + BeautifulSoup
-    ├── extract_review_information.py  # Parses a review <ul> into structured Python dicts
+    ├── extract_review_information.py  # Parses a review`<ul>` into structured Python dicts
     ├── save_reviews.py                # Writes scraped reviews to a timestamped CSV file
     ├── select_chromedriver.py         # Picks the correct ChromeDriver for your OS/CPU
     ├── chromedrivers/                 # ChromeDriver binaries (not committed here)
@@ -67,7 +67,7 @@ The full dependency lists are in:
 
 Minimal environment (smallest set of packages):
 
-    conda create -n yelp-scraper -c conda-forge python=3.14    
+    conda create -n yelp-scraper -c conda-forge python=3.14
     conda activate yelp-scraper
     conda install -c conda-forge --file requirements_short.txt
 
@@ -81,7 +81,7 @@ Full environment (many extra tools, including Jupyter, etc.):
 1. Open a terminal in the project folder.
 2. Create and activate a virtual environment:
 
-    python -m venv .venv
+   python -m venv .venv
 
 On macOS / Linux activate via:
 
@@ -93,7 +93,7 @@ On Windows activate via:
 
 3. Install packages:
 
-    pip install -r requirements_pip.txt
+   pip install -r requirements_pip.txt
 
 ## ChromeDriver setup
 
@@ -149,8 +149,7 @@ You can then open this CSV in pandas, Excel, or any other analysis tool.
 - Do not scrape huge numbers of pages in one go:
   - The script already waits between page loads to be polite.
   - You can further limit scraping by reducing `max_pages`.
-- The HTML structure on Yelp can change at any time.  
-  If the scraper stops working, you may need to update CSS selectors in:
+- The HTML structure on Yelp can change at any time.If the scraper stops working, you may need to update CSS selectors in:
   - `scrape_yelp.py`
   - `extract_review_information.py`
 
@@ -159,19 +158,22 @@ You can then open this CSV in pandas, Excel, or any other analysis tool.
 These ideas align well with typical project requirements:
 
 - **Data analysis**
+
   - Load the CSV into pandas.
   - Explore rating distributions, review lengths, or word frequencies.
   - Plot rating trends over time.
-
 - **Natural language processing**
+
   - Perform basic sentiment analysis on review text.
   - Extract common positive and negative phrases.
-
 - **Scraping extensions**
-  - Generalise the script to handle multiple businesses.
-  - Extend the scraper to other platforms (TripAdvisor, Google Maps, etc.).
 
+  - Generalise the script to handle multiple businesses.
+  - Extract the number of reviews per page (default is 10 for yelp and is currently hardcoded)
+  - Extend the scraper to other platforms (TripAdvisor, Google Maps, etc.).
+  - EXTEND TO DIFFERENT PLATFORMS
 - **Modelling and prediction**
+
   - Train a simple model that predicts star ratings from review text.
   - Cluster reviews to discover themes (service, food, atmosphere, etc.).
 

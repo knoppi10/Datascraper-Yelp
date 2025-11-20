@@ -57,7 +57,6 @@ def scrape_yelp(basic_url: str, max_pages: int = 0):
     # start chrome
     driver = webdriver.Chrome(service=chrome_service, options=chrome_options)
 
-
     # pagination logic via loop
     page_count = 0
     next_side = True
@@ -70,14 +69,12 @@ def scrape_yelp(basic_url: str, max_pages: int = 0):
         if (page_count != 0) & (page_count == max_pages):
             break
         
-        start = page_count * 10
+        start = page_count * 10 # 10 reviews per page on yelp
 
         # change the url, open it and save all html code to a variable
         url = f"{basic_url}?start={start}"
         driver.get(url)
         
-        # wait for the content to be loaded
-        # time.sleep(5)
         # wait for the navigation bar at the bottom of the reviews
         try:
             element = WebDriverWait(driver, 10).until(
