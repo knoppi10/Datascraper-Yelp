@@ -157,14 +157,14 @@ You can then open this CSV in pandas, Excel, or any other analysis tool.
 
 These ideas align well with typical project requirements:
 
-* **Scraping extensions**
+- **Scraping extensions**
 
-- Generalise the script to handle multiple businesses.
-- Read the review website URL/s from from a text file instead of providing it in main.py
-- Extract the number of reviews per page (default is 10 for yelp and is currently hardcoded)
-- Extend the scraper to other platforms (TripAdvisor, Google Maps, etc.).
-  - This can be done by creating different scrape_X.py files where X would be the platform name.
-  - By reading the provided URL, the program can identify which platform it is and accordingly execute the associated scrape file.
+  - Generalise the script to handle multiple businesses.
+  - Read the review website URL/s from from a text file instead of providing it in main.py
+  - Extract the number of reviews per page (default is 10 for yelp and is currently hardcoded)
+  - Extend the scraper to other platforms (TripAdvisor, Google Maps, etc.).
+    - This can be done by creating different scrape_X.py files where X would be the platform name.
+    - By reading the provided URL, the program can identify which platform it is and accordingly execute the associated scrape file.
 
 - **Data analysis**
 
