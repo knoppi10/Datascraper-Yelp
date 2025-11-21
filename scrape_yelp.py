@@ -10,6 +10,13 @@ from selenium.webdriver.support import expected_conditions as EC
 import extract_review_information as extract
 import select_chromedriver as driv
 
+import random
+# import secrets
+# secrets can also be used to generate random numbers
+# its more advanced and often used for security reasons like
+# generating passwords, session ids, tokens etc.
+# it generates truly unpredictable random numbers
+
 # main scraping logic
 def scrape_yelp(basic_url: str, max_pages: int = 0):
     """
@@ -117,8 +124,8 @@ def scrape_yelp(basic_url: str, max_pages: int = 0):
         # avoids blocking (e.g. false-positive DDOS detection) or
         # crashing the server because it cannot handle that much requests
         execution_time = end_time - start_time
-        if execution_time < 3:
-            time.sleep(3)
+        if execution_time < 4:
+            time.sleep(random.randint(4, 10))
         
         variables = ["start_time", "end_time", "execution_time", "element"]
         for var in variables:
