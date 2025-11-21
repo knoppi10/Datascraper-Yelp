@@ -90,7 +90,6 @@ def scrape_yelp(basic_url: str, max_pages: int = 0):
                 ))
             )
         except Exception as e:
-            # print(f"Following error occurred: {e}")
             print(f"Cannot find the navigation bar at the bottom of the reviews")
             print(f"Stop scraping after review page {page_count+1}")
             next_side = False
@@ -108,7 +107,13 @@ def scrape_yelp(basic_url: str, max_pages: int = 0):
             next_side = False
 
         # extract the reviews information which are in the 8. ul
-        reviews = soup.find_all("ul", class_ = "list__09f24__ynIEd")[7] # [7] because python starts counting by 0
+        # if not found exit the loop
+        try:
+            reviews = soup.find_all("ul", class_ = "list__09f24__ynIEd")[7] # [7] because python starts counting by 0
+        except Exception as e:
+            print(f"Cannot find yelp reviews")
+            print(f"Stop scraping with {page_count+1} pages correctly scraped")
+            break
 
         # call the extract function from above
         results = extract.extract_review_information(reviews)
