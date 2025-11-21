@@ -1,5 +1,5 @@
-import scrape_yelp as scrape
-import save_reviews as save
+import src.scrape_yelp as scrape
+import src.save_reviews as save
 
 
 if __name__ == "__main__":
@@ -9,6 +9,6 @@ if __name__ == "__main__":
 
     # scrapes a website with reviews given the website url and "how many" reviews to scrape
     review_information = scrape.scrape_yelp(url, 5)
-
+    
     # Exports the scraped review information to a csv file
     save.save_reviews(review_information)

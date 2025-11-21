@@ -1,5 +1,6 @@
 import csv
 from datetime import datetime
+import os
 
 def save_reviews(review_information):
     """
@@ -20,9 +21,12 @@ def save_reviews(review_information):
     """
 
 
+    if not os.path.exists("scraped_data"):
+        os.mkdir("scraped_data")
+
     timestamp = datetime.now()
     timestamp = timestamp.strftime("%Y%m%d-%H%M%S")
-    csv_name = f"data/reviews_{timestamp}.csv"
+    csv_name = f"scraped_data/reviews_{timestamp}.csv"
 
     with open(csv_name, mode="w", newline="", encoding="utf-8") as file:
         # head columns

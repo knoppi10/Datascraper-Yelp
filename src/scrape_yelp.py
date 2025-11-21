@@ -7,8 +7,8 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-import extract_review_information as extract
-import select_chromedriver as driv
+import src.extract_review_information as extract
+import src.select_chromedriver as driv
 
 import random
 # import secrets
